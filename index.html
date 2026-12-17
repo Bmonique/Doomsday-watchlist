@@ -1,1 +1,2876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Avengers: Doomsday — Complete &amp; Essential Watchlist</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & BASE STYLES (ZERO EXTERNAL DEPENDENCIES, VALID CSS)
+       ========================================================================= */
+    :root {
+      --bg-950: #060913;
+      --bg-900: #0c1222;
+      --bg-850: #11192e;
+      --bg-800: #17213b;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.32);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-red: #dc2626;
+      --accent-red-bright: #ef4444;
+      --accent-gold: #f59e0b;
+      --accent-gold-bright: #fbbf24;
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-purple: #c084fc;
+      --accent-emerald: #34d399;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
 
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      padding-bottom: calc(28px + var(--safe-bottom));
+      background-color: var(--bg-950);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(220, 38, 38, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 100%, rgba(245, 158, 11, 0.08), transparent 48%);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      touch-action: manipulation;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       MOBILE STICKY TOP BAR (~52px + safe area)
+       ========================================================================= */
+    .mobile-sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding-top: var(--safe-top);
+      background: rgba(6, 9, 19, 0.94);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mobile-sticky-inner {
+      min-height: 52px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mobile-bars-wrap {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .mobile-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dot-red {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent-red-bright);
+      flex: 0 0 auto;
+    }
+
+    .mobile-mini-progress {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-prog-col {
+      flex: 1 1 0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .mini-prog-label {
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .mini-prog-label.gold {
+      color: var(--accent-gold-bright);
+    }
+
+    .mini-prog-label.cyan {
+      color: var(--accent-cyan);
+    }
+
+    .mini-track {
+      flex: 1 1 auto;
+      height: 5px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+
+    .mini-fill-gold {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .mini-fill-cyan {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .mobile-filters-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-900);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .mobile-filters-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* =========================================================================
+       RELEASE BANNER & HEADER / CONTROLS DRAWER
+       ========================================================================= */
+    .release-banner {
+      background: linear-gradient(90deg, rgba(127, 29, 29, 0.55), rgba(15, 23, 42, 0.9), rgba(12, 74, 110, 0.55));
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 16px;
+      text-align: center;
+    }
+
+    .release-banner-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .release-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-gold-bright);
+    }
+
+    .countdown-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+    }
+
+    .controls-header {
+      background: rgba(6, 9, 19, 0.95);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .controls-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kicker-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-red);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .kicker-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .main-title {
+      margin: 4px 0 0;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .title-highlight {
+      color: var(--accent-gold-bright);
+    }
+
+    .scope-switch {
+      display: flex;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--bg-900);
+      border: 1px solid var(--border-subtle);
+      gap: 4px;
+    }
+
+    .scope-btn {
+      flex: 1 1 0;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .scope-btn.active-complete {
+      background: var(--accent-red);
+      color: #ffffff;
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+
+    .scope-btn.active-essential {
+      background: var(--accent-gold-bright);
+      color: var(--bg-950);
+      border-color: rgba(254, 240, 138, 0.5);
+    }
+
+    /* Dual Progress Grid */
+    .progress-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .progress-card {
+      background: var(--bg-900);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .progress-card.essential-card {
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .progress-card.complete-card {
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .progress-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .progress-title-gold {
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-gold-bright);
+    }
+
+    .progress-title-cyan {
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-cyan);
+    }
+
+    .progress-stat {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .progress-track {
+      margin-top: 8px;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+
+    .progress-fill-gold {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill-cyan {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Filter & Action Controls */
+    .filters-section {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chip-scroll-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--bg-900);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+      flex: 0 0 auto;
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .filter-pill.is-active {
+      background: #253354;
+      color: var(--text-primary);
+    }
+
+    .select-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    /* 16px font on mobile prevents iOS Safari auto-zoom */
+    .form-select, .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-900);
+      color: var(--text-primary);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .form-select:focus, .search-input:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      padding-right: 44px;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 10px;
+    }
+
+    .actions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+
+    .action-btn {
+      min-height: 44px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-850);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .action-btn.gold-btn {
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+      color: var(--bg-950);
+      border-color: transparent;
+    }
+
+    .action-btn.danger-btn {
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    /* =========================================================================
+       MAIN LIST & SAGA HEADERS
+       ========================================================================= */
+    .main-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 14px 36px;
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .status-strip strong {
+      color: var(--text-primary);
+    }
+
+    .essential-legend {
+      color: var(--accent-gold-bright);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .reliability-note {
+      margin-bottom: 14px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(17, 25, 46, 0.85);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .reliability-status {
+      color: var(--accent-emerald);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .saga-header {
+      margin-top: 22px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .saga-header.first-saga {
+      margin-top: 0;
+    }
+
+    .saga-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .saga-bar {
+      width: 5px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--accent-red-bright);
+      display: inline-block;
+    }
+
+    .saga-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .saga-count-pill {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg-900);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       WATCHLIST CARDS & EXPANDABLE RECAP DRAWERS
+       ========================================================================= */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .watch-card {
+      background: var(--bg-900);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .watch-card.is-watched {
+      background: rgba(12, 18, 34, 0.55);
+      border-color: rgba(148, 163, 184, 0.1);
+    }
+
+    .watch-card.is-up-next {
+      border-color: rgba(56, 189, 248, 0.65);
+      background: linear-gradient(135deg, rgba(12, 74, 110, 0.25), rgba(12, 18, 34, 0.96));
+    }
+
+    .watch-card.is-essential:not(.is-watched):not(.is-up-next) {
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .card-main-row {
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* 44x44px minimum touch target for thumb reliability */
+    .checkbox-hit-btn {
+      width: 44px;
+      height: 44px;
+      margin: -4px 0 0 -4px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .checkbox-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid #64748b;
+      background: rgba(6, 9, 19, 0.7);
+      color: var(--bg-950);
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .checkbox-box.checked {
+      background: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      color: var(--bg-950);
+    }
+
+    .checkbox-box.up-next-box {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .checkbox-box.ess-box {
+      border-color: rgba(251, 191, 36, 0.75);
+    }
+
+    .card-body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .card-heading-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .seq-badge {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-800);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .seq-badge.up-next-seq {
+      background: var(--accent-cyan);
+      color: var(--bg-950);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .card-title.watched-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .card-year {
+      font-weight: 500;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .ess-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent-gold-bright);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .up-next-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card-meta-row {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .tag-pill {
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--bg-850);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .tag-format-tv {
+      background: rgba(192, 132, 252, 0.14);
+      border-color: rgba(192, 132, 252, 0.35);
+      color: #e9d5ff;
+    }
+
+    .tag-format-movie {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    .recap-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-850);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .recap-btn.is-open {
+      background: rgba(129, 140, 248, 0.16);
+      border-color: rgba(129, 140, 248, 0.5);
+      color: #c7d2fe;
+    }
+
+    .recap-drawer {
+      padding: 0 12px 14px;
+    }
+
+    .recap-box {
+      background: var(--bg-950);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .recap-label-plot {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    .recap-text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .recap-divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 10px 0;
+    }
+
+    .recap-label-setup {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .setup-text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Empty State & Banners */
+    .notice-banner {
+      margin-bottom: 16px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(127, 29, 29, 0.35);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+    }
+
+    .notice-banner h2 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      color: var(--text-primary);
+    }
+
+    .notice-banner p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      border-radius: 16px;
+      background: var(--bg-900);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .empty-state p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+
+    .page-footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .page-footer p {
+      margin: 4px 0;
+    }
+
+    /* Floating Back to Top & Toast */
+    .back-to-top {
+      position: fixed;
+      right: calc(14px + var(--safe-right));
+      bottom: calc(14px + var(--safe-bottom));
+      z-index: 35;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      background: rgba(12, 18, 34, 0.95);
+      color: var(--accent-cyan);
+      font-size: 18px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .toast-box {
+      position: fixed;
+      left: calc(14px + var(--safe-left));
+      right: calc(14px + var(--safe-right));
+      bottom: calc(70px + var(--safe-bottom));
+      z-index: 55;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-800);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Custom Modal (No native alert/confirm) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-900);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .modal-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--text-primary);
+    }
+
+    .modal-card p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS (TABLET & DESKTOP)
+       ========================================================================= */
+    @media (min-width: 640px) {
+      .select-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .card-meta-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .recap-btn {
+        width: auto;
+        min-height: 38px;
+      }
+
+      .saga-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .toast-box {
+        left: auto;
+        right: calc(20px + var(--safe-right));
+        bottom: calc(20px + var(--safe-bottom));
+      }
+    }
+
+    @media (min-width: 768px) {
+      .mobile-sticky-bar {
+        display: none;
+      }
+
+      #controls-drawer {
+        display: block !important;
+      }
+
+      .progress-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .main-title {
+        font-size: 30px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .header-top-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .scope-switch {
+        flex: 0 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Sticky Slim Header (~52px + safe-area-inset-top) -->
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar">
+    <div class="mobile-sticky-inner">
+      <div class="mobile-bars-wrap">
+        <div class="mobile-brand-row">
+          <span class="dot-red"></span>
+          <span>Doomsday Watchlist</span>
+        </div>
+        <div class="mobile-mini-progress">
+          <div class="mini-prog-col">
+            <span class="mini-prog-label gold" id="mobile-ess-pct">E17 0%</span>
+            <div class="mini-track">
+              <div class="mini-fill-gold" id="mobile-ess-bar"></div>
+            </div>
+          </div>
+          <div class="mini-prog-col">
+            <span class="mini-prog-label cyan" id="mobile-all-pct">All 0%</span>
+            <div class="mini-track">
+              <div class="mini-fill-cyan" id="mobile-all-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-filters-toggle-btn"
+        class="mobile-filters-btn"
+        aria-expanded="false"
+        aria-controls="controls-drawer"
+      >
+        <span id="mobile-filters-toggle-text">Filters</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Release Banner -->
+  <div class="release-banner">
+    <div class="release-banner-inner">
+      <span class="release-tag">Multiverse Finale Prep</span>
+      <span>•</span>
+      <span><strong>Avengers: Doomsday</strong> Release: <strong style="color:#fbbf24;">December 18, 2026</strong></span>
+      <span class="countdown-pill" id="countdown-pill">Checking date...</span>
+    </div>
+  </div>
+
+  <!-- Collapsible Drawer on Mobile / Always Visible on Desktop -->
+  <header class="controls-header hidden" id="controls-drawer">
+    <div class="controls-inner">
+      <div class="header-top-row">
+        <div>
+          <div class="kicker-row">
+            <span class="kicker-badge">MCU &amp; Multiverse</span>
+            <span class="kicker-meta">66 Total Titles • 17 Essential Prep</span>
+          </div>
+          <h1 class="main-title">
+            Avengers: Doomsday — <span class="title-highlight">Complete &amp; Essential Watchlist</span>
+          </h1>
+        </div>
+
+        <div class="scope-switch" role="group" aria-label="Watchlist Scope">
+          <button type="button" id="scope-complete-btn" class="scope-btn active-complete">
+            Complete (66)
+          </button>
+          <button type="button" id="scope-essential-btn" class="scope-btn">
+            ★ Essential 17
+          </button>
+        </div>
+      </div>
+
+      <!-- Dual Progress Trackers -->
+      <div class="progress-grid">
+        <div class="progress-card essential-card">
+          <div class="progress-meta">
+            <span class="progress-title-gold">★ Essential 17 Progress</span>
+            <span class="progress-stat" id="essential-progress-text">0 / 17 (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill-gold" id="essential-progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="progress-card complete-card">
+          <div class="progress-meta">
+            <span class="progress-title-cyan">Complete Watchlist (66)</span>
+            <span class="progress-stat" id="complete-progress-text">0 / 66 (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill-cyan" id="complete-progress-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter, Search & Action Controls -->
+      <div class="filters-section">
+        <div class="chip-scroll-row">
+          <div class="pill-group" role="group" aria-label="Completion Status Filter">
+            <button type="button" data-status="all" class="filter-pill status-btn is-active">All</button>
+            <button type="button" data-status="remaining" class="filter-pill status-btn">Remaining</button>
+            <button type="button" data-status="completed" class="filter-pill status-btn">Completed</button>
+          </div>
+
+          <div class="pill-group" role="group" aria-label="Format Filter">
+            <button type="button" data-format="all" class="filter-pill format-btn is-active">All Formats</button>
+            <button type="button" data-format="Movie" class="filter-pill format-btn">Movies</button>
+            <button type="button" data-format="TV Series" class="filter-pill format-btn">TV Series</button>
+          </div>
+        </div>
+
+        <div class="select-grid">
+          <select id="saga-select" class="form-select" aria-label="Filter by Saga">
+            <option value="all">All Sagas (1–66)</option>
+            <option value="Infinity Saga">Infinity Saga (1–23)</option>
+            <option value="Legacy Multiverse">Legacy Multiverse (24–37)</option>
+            <option value="Multiverse Saga">Multiverse Saga (38–66)</option>
+          </select>
+
+          <select id="order-select" class="form-select" aria-label="Sort Order">
+            <option value="story">Order: Full Story (1–66)</option>
+            <option value="essential">Order: Essential Prep (#1–#17)</option>
+          </select>
+        </div>
+
+        <div class="search-wrap">
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Search titles, characters, plot, setup..."
+            aria-label="Search watchlist"
+          />
+          <button type="button" id="clear-search-btn" class="clear-search-btn hidden" aria-label="Clear search">✕</button>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" id="toggle-all-recaps-btn" class="action-btn">
+            <span id="toggle-all-recaps-text">Expand All Recaps</span>
+          </button>
+          <button type="button" id="mark-visible-btn" class="action-btn">
+            Mark Visible Watched
+          </button>
+          <button type="button" id="copy-btn" class="action-btn gold-btn">
+            <span id="copy-btn-text">Copy Summary</span>
+          </button>
+          <button type="button" id="reset-btn" class="action-btn danger-btn">
+            Reset All
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <div class="reliability-note" id="reliability-bar">
+      <span>Standalone offline mode • Safe-area &amp; iOS touch hardened</span>
+      <span class="reliability-status" id="storage-status">Checking storage...</span>
+    </div>
+
+    <div class="status-strip">
+      <div id="showing-count-text">Showing 66 of 66 titles</div>
+      <div class="essential-legend">★ ESSENTIAL 17 = Core prep titles</div>
+    </div>
+
+    <div id="completion-banner" class="notice-banner hidden">
+      <h2>Complete Multiverse Mastery: 66 / 66 Watched!</h2>
+      <p>Every chapter from the Infinity Saga, Legacy Multiverse, and Multiverse Saga is checked off.</p>
+    </div>
+
+    <div id="empty-state" class="empty-state hidden">
+      <p><strong>No titles match your current filter or search.</strong></p>
+      <p>Reset filters to see the full watchlist again.</p>
+      <button type="button" id="reset-filters-btn" class="action-btn gold-btn">Reset Filters</button>
+    </div>
+
+    <div id="watchlist-container" class="cards-stack"></div>
+
+    <footer class="page-footer">
+      <p>Progress persists in local storage when supported by your browser, with automatic in-memory fallback.</p>
+      <p>Avengers: Doomsday Watchlist • Complete (66) &amp; Essential 17</p>
+    </footer>
+  </main>
+
+  <!-- Floating Back to Top Button -->
+  <button type="button" id="back-to-top-btn" class="back-to-top hidden" aria-label="Back to top">↑</button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-box hidden" role="status" aria-live="polite">
+    <span id="toast-message">Updated</span>
+  </div>
+
+  <!-- Custom Reset Modal (No native confirm/alert) -->
+  <div id="reset-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-card">
+      <h3 id="reset-modal-title">Reset All Progress?</h3>
+      <p>This will uncheck all watched titles across both the Essential 17 and Complete 66 watchlist.</p>
+      <div class="modal-actions">
+        <button type="button" id="cancel-reset-btn" class="action-btn">Cancel</button>
+        <button type="button" id="confirm-reset-btn" class="action-btn danger-btn">Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =======================================================================
+         SAFE HTML ESCAPING & STORAGE HELPERS (ES5 COMPATIBLE, ZERO UNGUARDED APIs)
+         ======================================================================= */
+      function escapeHtml(value) {
+        var str = value === null || value === undefined ? "" : String(value);
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      var STORAGE_KEY = "doomsday_iphone_hardened_v1";
+      var memoryWatchedIds = [];
+      var storageModeLabel = "Memory Only";
+
+      function readSavedIds() {
+        try {
+          if (window.localStorage) {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            storageModeLabel = "Local Storage Active";
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              if (parsed && typeof parsed.length === "number") {
+                var clean = [];
+                for (var i = 0; i < parsed.length; i++) {
+                  var n = Number(parsed[i]);
+                  if (!isNaN(n) && n >= 1 && n <= 66) {
+                    clean.push(n);
+                  }
+                }
+                memoryWatchedIds = clean;
+                return clean.slice();
+              }
+            }
+          }
+        } catch (err) {
+          storageModeLabel = "Safe Memory Fallback";
+        }
+        return memoryWatchedIds.slice();
+      }
+
+      function writeSavedIds(idsArray) {
+        memoryWatchedIds = idsArray.slice();
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(idsArray));
+            storageModeLabel = "Local Storage Active";
+          }
+        } catch (err) {
+          storageModeLabel = "Safe Memory Fallback";
+        }
+      }
+
+      function hasId(arr, id) {
+        for (var i = 0; i < arr.length; i++) {
+          if (arr[i] === id) return true;
+        }
+        return false;
+      }
+
+      function toggleIdInArray(arr, id) {
+        var next = [];
+        var found = false;
+        for (var i = 0; i < arr.length; i++) {
+          if (arr[i] === id) {
+            found = true;
+          } else {
+            next.push(arr[i]);
+          }
+        }
+        if (!found) {
+          next.push(id);
+        }
+        return next;
+      }
+
+      /* =======================================================================
+         COMPLETE 66-TITLE DATASET (CHRONOLOGICAL + ESSENTIAL 17 ORDER TAGS)
+         ======================================================================= */
+      var WATCHLIST_DATA = [
+        {
+          id: 1,
+          essentialOrder: 3,
+          title: "Captain America: The First Avenger",
+          year: "2011",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "2h 4m",
+          minutes: 124,
+          plot: "During WWII, frail Steve Rogers becomes a super-soldier via experimental serum and defeats HYDRA leader Red Skull, who vanishes after touching the cosmic Tesseract. Steve crashes a bomber into the Arctic to save New York and wakes up 70 years later in the modern day.",
+          setup: "Introduces Steve Rogers, Peggy Carter, Bucky Barnes, and the Tesseract—establishing the baseline timeline Steve later alters."
+        },
+        {
+          id: 2,
+          essentialOrder: null,
+          title: "Captain Marvel",
+          year: "2019",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "2h 3m",
+          minutes: 123,
+          plot: "In 1995, amnesiac Kree warrior Vers discovers she is former U.S. Air Force pilot Carol Danvers, whose powers came from a Tesseract-powered light-speed engine. Teaming with a young Nick Fury, she unlocks her full cosmic strength and protects Skrull refugees from the Kree.",
+          setup: "Establishes Captain Marvel as one of Earth's heaviest cosmic hitters and inspires Nick Fury to conceive the Avengers Initiative."
+        },
+        {
+          id: 3,
+          essentialOrder: null,
+          title: "Iron Man",
+          year: "2008",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "2h 6m",
+          minutes: 126,
+          plot: "Billionaire weapons manufacturer Tony Stark is kidnapped by terrorists in Afghanistan, builds an armored suit to escape, and shuts down Stark Industries' weapons division. After defeating his traitorous mentor Obadiah Stane, Tony publicly announces, \"I am Iron Man.\"",
+          setup: "Launches the modern MCU and sets Tony Stark's technological legacy—which later influences Riri Williams (Ironheart) and Doctor Doom's thematic shadow."
+        },
+        {
+          id: 4,
+          essentialOrder: null,
+          title: "Iron Man 2",
+          year: "2010",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "2h 4m",
+          minutes: 124,
+          plot: "Dying from palladium poisoning in his arc reactor, Tony Stark clashes with vengeful Russian physicist Ivan Vanko and rival industrialist Justin Hammer. With help from Nick Fury, Natasha Romanoff (Black Widow), and James Rhodes (War Machine), Tony synthesizes a new element to save himself.",
+          setup: "Introduces Natasha Romanoff and War Machine while deepening S.H.I.E.L.D.'s recruitment of heroes."
+        },
+        {
+          id: 5,
+          essentialOrder: null,
+          title: "The Incredible Hulk",
+          year: "2008",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "1h 52m",
+          minutes: 112,
+          plot: "On the run from General Thaddeus Ross, scientist Bruce Banner seeks a cure for his gamma-induced transformations into the Hulk. When soldier Emil Blonsky mutates into the monstrous Abomination in Harlem, Banner unleashes the Hulk to defeat him.",
+          setup: "Introduces General Thaddeus Ross and cellular biologist Samuel Sterns (The Leader), whose gamma-irradiated mutation pays off directly in Captain America: Brave New World."
+        },
+        {
+          id: 6,
+          essentialOrder: null,
+          title: "Thor",
+          year: "2011",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "1h 55m",
+          minutes: 115,
+          plot: "Arrogant Asgardian prince Thor is stripped of his powers and banished to Earth by Odin after reigniting a war with the Frost Giants. Learning humility on Earth alongside Jane Foster, Thor regains worthiness to wield Mjolnir and stops his adoptive brother Loki from destroying Jotunheim.",
+          setup: "Introduces Thor, Loki, Asgardian cosmology, and Doctor Erik Selvig—setting up Loki's villainous turn in The Avengers."
+        },
+        {
+          id: 7,
+          essentialOrder: 4,
+          title: "The Avengers",
+          year: "2012",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "2h 23m",
+          minutes: 143,
+          plot: "Nick Fury assembles Iron Man, Captain America, Thor, Hulk, Black Widow, and Hawkeye to stop Thor's adoptive brother Loki from using the Tesseract to open a wormhole over New York for an alien Chitauri invasion.",
+          setup: "Establishes Earth's Mightiest Heroes and the Battle of New York—the exact moment time-traveling Avengers later disrupt."
+        },
+        {
+          id: 8,
+          essentialOrder: null,
+          title: "Thor: The Dark World",
+          year: "2013",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "1h 52m",
+          minutes: 112,
+          plot: "Jane Foster accidentally absorbs the Aether (the Reality Stone), awakening Malekith and the Dark Elves during a rare cosmic Convergence of the Nine Realms. Thor teams up with Loki—who fakes his own death to secretly seize Asgard's throne—to stop Malekith in Greenwich.",
+          setup: "Introduces the Reality Stone and showcases inter-dimensional realm alignments."
+        },
+        {
+          id: 9,
+          essentialOrder: null,
+          title: "Iron Man 3",
+          year: "2013",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "2h 10m",
+          minutes: 130,
+          plot: "Suffering severe PTSD after the Battle of New York, Tony Stark confronts Aldrich Killian and his unstable Extremis soldiers after actor Trevor Slattery poses as the terrorist Mandarin. Tony destroys his remote-controlled Iron Legion to prove the hero is the man, not the suit.",
+          setup: "Introduces Trevor Slattery (who later returns in Shang-Chi and Wonder Man) and explores Tony's obsession with building a suit of armor around the world."
+        },
+        {
+          id: 10,
+          essentialOrder: null,
+          title: "Captain America: The Winter Soldier",
+          year: "2014",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "2h 16m",
+          minutes: 136,
+          plot: "Steve Rogers, Natasha Romanoff, and newcomer Sam Wilson (Falcon) uncover a decades-long HYDRA infiltration inside S.H.I.E.L.D. To prevent HYDRA's helicarriers from executing millions, Steve dismantles S.H.I.E.L.D. while clashing with brainwashed assassin the Winter Soldier—his childhood friend Bucky Barnes.",
+          setup: "Introduces Sam Wilson, brings back Bucky Barnes, and collapses S.H.I.E.L.D., leaving a global security vacuum."
+        },
+        {
+          id: 11,
+          essentialOrder: null,
+          title: "Guardians of the Galaxy",
+          year: "2014",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "2h 1m",
+          minutes: 121,
+          plot: "Outlaw Peter Quill (Star-Lord) forms an unlikely alliance with Gamora, Drax, Rocket, and Groot to keep the Power Stone out of the hands of Kree fanatic Ronan the Accuser, saving the planet Xandar.",
+          setup: "Opens up the cosmic side of the MCU, introduces the Infinity Stones' lore, and establishes Thanos's adoptive daughters Gamora and Nebula."
+        },
+        {
+          id: 12,
+          essentialOrder: null,
+          title: "Guardians of the Galaxy Vol. 2",
+          year: "2017",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "2h 16m",
+          minutes: 136,
+          plot: "Peter Quill meets his biological father, Ego—a living Celestial planet who plans to consume and remake the universe. The Guardians destroy Ego's core with help from Yondu, who sacrifices himself to save Peter.",
+          setup: "Introduces Mantis, reconciles Gamora and Nebula, and explores Celestial cosmic power."
+        },
+        {
+          id: 13,
+          essentialOrder: null,
+          title: "Avengers: Age of Ultron",
+          year: "2015",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "2h 21m",
+          minutes: 141,
+          plot: "Trying to create a global defense program using Loki's scepter, Tony Stark and Bruce Banner accidentally birth Ultron, a rogue AI determined to wipe out humanity. Ultron lifts the nation of Sokovia into the sky before the Avengers—aided by Wanda and Pietro Maximoff and the newly created Vision—destroy him.",
+          setup: "Introduces Wanda Maximoff and Vision, seeds Ultron's AI consciousness (which resurfaces in VisionQuest), and triggers the Sokovia Accords."
+        },
+        {
+          id: 14,
+          essentialOrder: null,
+          title: "Ant-Man",
+          year: "2015",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "1h 57m",
+          minutes: 117,
+          plot: "Cat burglar Scott Lang is recruited by scientist Hank Pym and Hope van Dyne to wear the size-shifting Ant-Man suit and stop Darren Cross from selling Pym Particle weapons to HYDRA. During the final battle, Scott shrinks into the subatomic Quantum Realm and manages to escape.",
+          setup: "Introduces Scott Lang and the Quantum Realm—the exact mechanism that later makes time travel possible in Endgame."
+        },
+        {
+          id: 15,
+          essentialOrder: null,
+          title: "Captain America: Civil War",
+          year: "2016",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "2h 27m",
+          minutes: 147,
+          plot: "Following collateral damage in Lagos, the UN introduces the Sokovia Accords to regulate the Avengers, splitting Tony Stark and Steve Rogers into opposing factions. Manipulated by Helmut Zemo, Tony learns Bucky Barnes killed his parents, shattering the Avengers into fractured fugitives.",
+          setup: "Introduces Black Panther (T'Challa) and Spider-Man (Peter Parker) while showing how a divided Avengers team leaves Earth vulnerable."
+        },
+        {
+          id: 16,
+          essentialOrder: null,
+          title: "Black Widow",
+          year: "2021",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "2h 14m",
+          minutes: 134,
+          plot: "On the run after Civil War, Natasha Romanoff reunites with her surrogate Russian spy family—Yelena Belova, Alexei Shostakov (Red Guardian), and Melina Vostokoff—to dismantle General Dreykov's floating Red Room and free mind-controlled Black Widows, including Taskmaster.",
+          setup: "Introduces Yelena Belova, Red Guardian, and Taskmaster—core pillars of Thunderbolts* / the New Avengers."
+        },
+        {
+          id: 17,
+          essentialOrder: null,
+          title: "Black Panther",
+          year: "2018",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "2h 14m",
+          minutes: 134,
+          plot: "Crowned King of Wakanda, T'Challa faces a challenge to the throne from his estranged cousin Erik Killmonger, who seeks to use Wakandan Vibranium weapons to overthrow global governments. T'Challa defeats Killmonger and opens Wakanda's technology and outreach to the world.",
+          setup: "Establishes Shuri, Okoye, M'Baku, and Wakanda's Vibranium wealth ahead of Wakanda Forever and Doomsday."
+        },
+        {
+          id: 18,
+          essentialOrder: null,
+          title: "Spider-Man: Homecoming",
+          year: "2017",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "2h 13m",
+          minutes: 133,
+          plot: "Eager to prove himself to mentor Tony Stark, high schooler Peter Parker uncovers an alien weapons ring run by Adrian Toomes (the Vulture) using salvaged Chitauri tech. Peter stops Toomes on his own and turns down an official Avengers spot to stay a friendly neighborhood hero.",
+          setup: "Introduces the Department of Damage Control (DODC) and grounds Peter Parker's heroic code."
+        },
+        {
+          id: 19,
+          essentialOrder: null,
+          title: "Doctor Strange",
+          year: "2016",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "1h 55m",
+          minutes: 115,
+          plot: "After a car crash ruins his hands, arrogant neurosurgeon Stephen Strange travels to Kamar-Taj, learns the mystic arts under the Ancient One and Wong, and uses the Time Stone to trap extra-dimensional entity Dormammu in an endless time loop to save Earth.",
+          setup: "Introduces Doctor Strange, Wong, the Time Stone, and the Multiverse's mystical dimensions."
+        },
+        {
+          id: 20,
+          essentialOrder: null,
+          title: "Thor: Ragnarok",
+          year: "2017",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "2h 10m",
+          minutes: 130,
+          plot: "Imprisoned on the junk planet Sakaar after his sister Hela destroys Mjolnir, Thor teams up with Hulk, Valkyrie, and Loki to escape and save Asgard's people—allowing the fire demon Surtur to destroy Asgard itself to defeat Hela.",
+          setup: "Leads directly into Infinity War as Thanos's warship intercepts the Asgardian refugee vessel."
+        },
+        {
+          id: 21,
+          essentialOrder: null,
+          title: "Ant-Man and the Wasp",
+          year: "2018",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "1h 58m",
+          minutes: 118,
+          plot: "Scott Lang teams up with Hope van Dyne and Hank Pym to rescue Janet van Dyne from the Quantum Realm while clashing with Ava Starr (Ghost), a quantum-phasing operative suffering from molecular instability. In the mid-credits scene, Thanos's snap turns Hank, Hope, and Janet to dust, stranding Scott inside the Quantum Realm.",
+          setup: "Introduces Ava Starr (Ghost)—a member of Thunderbolts*—and traps Scott in the Quantum Realm so he can discover time travel."
+        },
+        {
+          id: 22,
+          essentialOrder: 5,
+          title: "Avengers: Infinity War",
+          year: "2018",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "2h 29m",
+          minutes: 149,
+          plot: "The warlord Thanos collects all six Infinity Stones, killing Loki, Gamora, and Vision along the way, and snaps his fingers to erase half of all life in the universe.",
+          setup: "Creates the existential loss that drives the surviving heroes to break time-travel rules."
+        },
+        {
+          id: 23,
+          essentialOrder: 6,
+          title: "Avengers: Endgame",
+          year: "2019",
+          saga: "Infinity Saga",
+          format: "Movie",
+          durationLabel: "3h 1m",
+          minutes: 181,
+          plot: "Five years later, the surviving Avengers use the Quantum Realm to travel back in time, collect past Infinity Stones, and undo Thanos's snap. Tony Stark sacrifices himself using the Stones to defeat Thanos, and Steve Rogers travels back to return the Stones—choosing to stay in the past and live a full life with Peggy Carter before passing his shield to Sam Wilson.",
+          setup: "Two major consequences trigger Doomsday: the 2012 version of Loki escapes with the Tesseract, and Steve's decision to rewrite history creates a branched timeline (\"living a stolen life\")."
+        },
+        {
+          id: 24,
+          essentialOrder: null,
+          title: "X-Men: First Class",
+          year: "2011",
+          saga: "Legacy Multiverse",
+          format: "Movie",
+          durationLabel: "2h 11m",
+          minutes: 131,
+          plot: "In 1962 during the Cuban Missile Crisis, young telepath Charles Xavier and metal-manipulating Erik Lehnsherr form the first mutant team to stop Sebastian Shaw from triggering nuclear war, but ideological differences shatter their friendship and paralyze Xavier.",
+          setup: "Establishes the origin of Xavier and Magneto's lifelong ideological rift and the founding of Xavier's School."
+        },
+        {
+          id: 25,
+          essentialOrder: 1,
+          title: "X-Men",
+          year: "2000",
+          saga: "Legacy Multiverse",
+          format: "Movie",
+          durationLabel: "1h 44m",
+          minutes: 104,
+          plot: "Mutant telepath Professor Charles Xavier leads the X-Men (Cyclops, Jean Grey, Storm) to protect humanity, while his rival Magneto tries to forcibly mutate world leaders at the Statue of Liberty using Rogue's life-draining powers. Wolverine (Logan) joins the team after Magneto's plan is stopped.",
+          setup: "Establishes the classic Fox X-Men lineup (Earth-10005) and their core dynamic before their reality collides with the main MCU."
+        },
+        {
+          id: 26,
+          essentialOrder: 2,
+          title: "X2: X-Men United",
+          year: "2003",
+          saga: "Legacy Multiverse",
+          format: "Movie",
+          durationLabel: "2h 14m",
+          minutes: 134,
+          plot: "Anti-mutant Colonel William Stryker kidnaps Professor X and uses Xavier's mutant-locating machine, Cerebro, to attempt psychic genocide on all mutants. The X-Men temporarily ally with Magneto and Mystique to rescue Xavier, but Jean Grey sacrifices herself to save the team.",
+          setup: "Introduces Nightcrawler and deepens the X-Men roster returning for the multiverse crossover."
+        },
+        {
+          id: 27,
+          essentialOrder: null,
+          title: "X-Men: The Last Stand",
+          year: "2006",
+          saga: "Legacy Multiverse",
+          format: "Movie",
+          durationLabel: "1h 44m",
+          minutes: 104,
+          plot: "A pharmaceutical \"cure\" for the mutant X-gene sparks war between Magneto's Brotherhood and the X-Men—now joined by Hank McCoy (Beast)—while a resurrected Jean Grey is consumed by her destructive Dark Phoenix persona until Wolverine kills her.",
+          setup: "Introduces Kelsey Grammer's Beast, who reappears in The Marvels' post-credits scene and Avengers: Doomsday."
+        },
+        {
+          id: 28,
+          essentialOrder: null,
+          title: "The Wolverine",
+          year: "2013",
+          saga: "Legacy Multiverse",
+          format: "Movie",
+          durationLabel: "2h 6m",
+          minutes: 126,
+          plot: "Haunted by Jean Grey's death, Logan travels to Japan at the request of an old acquaintance, Yashida, who tries to steal Wolverine's healing factor using an Adamantium Silver Samurai mech.",
+          setup: "Explores Logan's survivor guilt and sets up his reunion with Xavier and Magneto in Days of Future Past."
+        },
+        {
+          id: 29,
+          essentialOrder: null,
+          title: "X-Men: Days of Future Past",
+          year: "2014",
+          saga: "Legacy Multiverse",
+          format: "Movie",
+          durationLabel: "2h 12m",
+          minutes: 132,
+          plot: "In a dystopian future where mutant-hunting Sentinels have wiped out most mutants, Kitty Pryde sends Wolverine's consciousness back to 1973 to unite young Xavier and Magneto, prevent Mystique from assassinating Bolivar Trask, and rewrite history into a brighter timeline.",
+          setup: "Establishes time-travel timeline rewriting in the Fox X-Men universe and restores the classic X-Men roster."
+        },
+        {
+          id: 30,
+          essentialOrder: null,
+          title: "Deadpool",
+          year: "2016",
+          saga: "Legacy Multiverse",
+          format: "Movie",
+          durationLabel: "1h 48m",
+          minutes: 108,
+          plot: "Diagnosed with terminal cancer, mercenary Wade Wilson undergoes a rogue torture experiment that unlocks a regenerative healing factor but leaves him scarred. Dubbing himself Deadpool, he hunts down creator Ajax with help from X-Men Colossus and Negasonic Teenage Warhead.",
+          setup: "Introduces Ryan Reynolds's fourth-wall-breaking Deadpool into Earth-10005."
+        },
+        {
+          id: 31,
+          essentialOrder: null,
+          title: "Deadpool 2",
+          year: "2018",
+          saga: "Legacy Multiverse",
+          format: "Movie",
+          durationLabel: "1h 59m",
+          minutes: 119,
+          plot: "Deadpool forms X-Force to protect young mutant Russell Collins from time-traveling cybernetic soldier Cable. In the mid-credits scene, Wade uses Cable's repaired time-travel device to alter timelines—drawing the TVA's attention later on.",
+          setup: "Directly provides the time-sliding device Deadpool uses to hop universes in Deadpool & Wolverine."
+        },
+        {
+          id: 32,
+          essentialOrder: null,
+          title: "Logan",
+          year: "2017",
+          saga: "Legacy Multiverse",
+          format: "Movie",
+          durationLabel: "2h 17m",
+          minutes: 137,
+          plot: "In 2029, an aging, poisoned Wolverine cares for a senile Professor X near the Mexican border until he must escort young mutant clone Laura (X-23) to safety, sacrificing his life to defeat his feral clone X-24.",
+          setup: "Logan's heroic death serves as Earth-10005's \"Anchor Being\" event, triggering the timeline decay at the heart of Deadpool & Wolverine."
+        },
+        {
+          id: 33,
+          essentialOrder: null,
+          title: "Spider-Man",
+          year: "2002",
+          saga: "Legacy Multiverse",
+          format: "Movie",
+          durationLabel: "2h 1m",
+          minutes: 121,
+          plot: "Bitten by a genetically modified spider, Queens teenager Peter Parker gains wall-crawling and web-shooting abilities. After his Uncle Ben is murdered, Peter embraces the motto \"With great power comes great responsibility\" and defeats Norman Osborn (the Green Goblin).",
+          setup: "Introduces Tobey Maguire's Peter Parker and Willem Dafoe's Green Goblin ahead of Spider-Man: No Way Home."
+        },
+        {
+          id: 34,
+          essentialOrder: null,
+          title: "Spider-Man 2",
+          year: "2004",
+          saga: "Legacy Multiverse",
+          format: "Movie",
+          durationLabel: "2h 7m",
+          minutes: 127,
+          plot: "Overwhelmed by balancing college, Mary Jane Watson, and superhero duties, Peter Parker temporarily loses his powers before reclaiming them to stop scientist Otto Octavius (Doc Ock) from destroying New York with an unstable fusion reactor.",
+          setup: "Introduces Alfred Molina's Doc Ock and deepens Tobey Maguire's Spider-Man legacy."
+        },
+        {
+          id: 35,
+          essentialOrder: null,
+          title: "Spider-Man 3",
+          year: "2007",
+          saga: "Legacy Multiverse",
+          format: "Movie",
+          durationLabel: "2h 19m",
+          minutes: 139,
+          plot: "Bonded with an alien black symbiote that amplifies his aggression, Peter Parker clashes with Flint Marko (Sandman), rival Eddie Brock (Venom), and Harry Osborn before reconciling with Harry to save Mary Jane.",
+          setup: "Introduces Thomas Haden Church's Sandman and alien symbiotes to Spider-Man lore."
+        },
+        {
+          id: 36,
+          essentialOrder: null,
+          title: "The Amazing Spider-Man",
+          year: "2012",
+          saga: "Legacy Multiverse",
+          format: "Movie",
+          durationLabel: "2h 16m",
+          minutes: 136,
+          plot: "Investigating his parents' disappearance, teenager Peter Parker is bitten by a radioactive spider at Oscorp and becomes Spider-Man, stopping Dr. Curt Connors (the Lizard) from mutating New York City.",
+          setup: "Introduces Andrew Garfield's Peter Parker and Rhys Ifans's Lizard."
+        },
+        {
+          id: 37,
+          essentialOrder: null,
+          title: "The Amazing Spider-Man 2",
+          year: "2014",
+          saga: "Legacy Multiverse",
+          format: "Movie",
+          durationLabel: "2h 22m",
+          minutes: 142,
+          plot: "Spider-Man battles Oscorp engineer Max Dillon (Electro) and Harry Osborn (Green Goblin), culminating in a clocktower battle where Peter fails to save Gwen Stacy from falling to her death.",
+          setup: "Introduces Jamie Foxx's Electro and the trauma over Gwen Stacy that Andrew Garfield's Spider-Man redeems in No Way Home."
+        },
+        {
+          id: 38,
+          essentialOrder: 7,
+          title: "Loki — Seasons 1 & 2",
+          year: "2021–2023",
+          saga: "Multiverse Saga",
+          format: "TV Series",
+          durationLabel: "10h 20m (12 eps)",
+          minutes: 620,
+          plot: "The escaped 2012 Loki variant is captured by the Time Variance Authority (TVA), an agency outside time that prunes branched timelines. When Loki's female variant, Sylvie, kills the TVA's creator, the Sacred Timeline fractures into an infinite, unstable Multiverse. To save his friends and stop reality from collapsing, Loki destroys the Temporal Loom, ascends to the End of Time as the \"God of Stories,\" and physically holds all branching timelines together.",
+          setup: "Explains how the TVA works and places Loki on the multiversal throne keeping realities from colliding."
+        },
+        {
+          id: 39,
+          essentialOrder: 8,
+          title: "WandaVision",
+          year: "2021",
+          saga: "Multiverse Saga",
+          format: "TV Series",
+          durationLabel: "5h 50m (9 eps)",
+          minutes: 350,
+          plot: "Grief-stricken over Vision's death, Wanda Maximoff subconsciously enslaves a New Jersey town inside a sitcom reality where she manifests a recreated Vision and twin sons, Billy and Tommy. She ultimately frees the town, fully unlocks her chaos magic as the Scarlet Witch, and begins studying the corrupted spellbook known as the Darkhold.",
+          setup: "Explains Wanda's immense reality-warping power level, creates White Vision, and introduces Billy and Tommy Maximoff."
+        },
+        {
+          id: 40,
+          essentialOrder: 9,
+          title: "The Falcon and the Winter Soldier",
+          year: "2021",
+          saga: "Multiverse Saga",
+          format: "TV Series",
+          durationLabel: "5h 20m (6 eps)",
+          minutes: 320,
+          plot: "Believing he cannot fill Steve Rogers's shoes, Sam Wilson gives up the Captain America shield, which the government hands to unstable soldier John Walker. After Walker publicly murders a radicalized super-soldier, Sam reclaims the mantle as the new Captain America, while CIA director Valentina Allegra de Fontaine recruits Walker as U.S. Agent.",
+          setup: "Establishes Sam Wilson as Captain America, introduces Joaquin Torres as the new Falcon, and sets up Valentina's covert recruitment of morally gray operatives."
+        },
+        {
+          id: 41,
+          essentialOrder: 10,
+          title: "Shang-Chi and the Legend of the Ten Rings",
+          year: "2021",
+          saga: "Multiverse Saga",
+          format: "Movie",
+          durationLabel: "2h 12m",
+          minutes: 132,
+          plot: "Martial artist Shang-Chi confronts his immortal warlord father, Wenwu, defeats a soul-eating dragon in the mystical realm of Ta Lo, and inherits his father's ten ancient, cosmic-powered rings. Afterward, Wong, Bruce Banner, and Carol Danvers discover the rings are actively transmitting a mysterious beacon into deep space.",
+          setup: "Introduces Shang-Chi as a powerhouse recruit for Sam Wilson's Avengers and leaves the origin of the rings' signal open."
+        },
+        {
+          id: 42,
+          essentialOrder: null,
+          title: "Spider-Man: Far From Home",
+          year: "2019",
+          saga: "Multiverse Saga",
+          format: "Movie",
+          durationLabel: "2h 9m",
+          minutes: 129,
+          plot: "On a European school trip after Endgame, Peter Parker is manipulated by illusionist Quentin Beck (Mysterio) into handing over Tony Stark's E.D.I.T.H. defense glasses. Peter defeats Mysterio in London, only for Beck's posthumous video to frame Spider-Man for murder and expose his secret identity to the world.",
+          setup: "Directly triggers the identity crisis that forces Peter to ask Doctor Strange for a spell in No Way Home."
+        },
+        {
+          id: 43,
+          essentialOrder: 11,
+          title: "Spider-Man: No Way Home",
+          year: "2021",
+          saga: "Multiverse Saga",
+          format: "Movie",
+          durationLabel: "2h 28m",
+          minutes: 148,
+          plot: "When Peter Parker's identity is exposed, Doctor Strange casts a memory-erasing spell that goes wrong and cracks open the Multiverse, pulling in villains and two alternate Spider-Men (Tobey Maguire and Andrew Garfield). To prevent reality from tearing apart, Strange casts a final spell making everyone on Earth forget Peter Parker exists.",
+          setup: "Demonstrates how fragile the walls between universes have become and isolates Peter Parker completely."
+        },
+        {
+          id: 44,
+          essentialOrder: null,
+          title: "Eternals",
+          year: "2021",
+          saga: "Multiverse Saga",
+          format: "Movie",
+          durationLabel: "2h 36m",
+          minutes: 156,
+          plot: "Immortal alien beings created by the Celestials reunite after millennia to prevent the Emergence—the birth of a new Celestial, Tiamut, from Earth's core that would destroy the planet. The Eternals turn Tiamut into marble mid-emergence in the Indian Ocean before Celestial Arishem abducts several of them for judgment.",
+          setup: "Leaves the colossal marble body of Celestial Tiamut in the Indian Ocean—the exact source of Adamantium fought over in Brave New World."
+        },
+        {
+          id: 45,
+          essentialOrder: 12,
+          title: "Doctor Strange in the Multiverse of Madness",
+          year: "2022",
+          saga: "Multiverse Saga",
+          format: "Movie",
+          durationLabel: "2h 6m",
+          minutes: 126,
+          plot: "Corrupted by the Darkhold, Wanda Maximoff hunts teenager America Chavez to steal her universe-hopping powers and reunite with alternate versions of her sons. Strange travels across universes to stop her, witnessing a dead reality destroyed by an incursion—what happens when two universes collide and wipe out one or both worlds. Wanda destroys the Darkhold across all realities and seemingly dies under Mount Wundagore, while Strange is recruited by sorceress Clea to fix an incursion he caused.",
+          setup: "Defines incursions—the central multiversal catastrophe threatening all realities in Doomsday."
+        },
+        {
+          id: 46,
+          essentialOrder: null,
+          title: "Hawkeye",
+          year: "2021",
+          saga: "Multiverse Saga",
+          format: "TV Series",
+          durationLabel: "4h 50m (6 eps)",
+          minutes: 290,
+          plot: "During Christmas in New York, Clint Barton teams up with archer fan Kate Bishop to recover his Ronin suit from the Tracksuit Mafia, clashing with Maya Lopez (Echo), Wilson Fisk (Kingpin), and assassin Yelena Belova—who was hired by Valentina to kill Clint.",
+          setup: "Introduces Kate Bishop, Maya Lopez, and Wilson Fisk's return while showing Yelena's grief over Natasha."
+        },
+        {
+          id: 47,
+          essentialOrder: null,
+          title: "Moon Knight",
+          year: "2022",
+          saga: "Multiverse Saga",
+          format: "TV Series",
+          durationLabel: "4h 50m (6 eps)",
+          minutes: 290,
+          plot: "Mild-mannered museum gift-shop worker Steven Grant discovers he shares a body with mercenary Marc Spector—and a hidden third alter, Jake Lockley—serving as the avatar of Egyptian moon god Khonshu to stop zealot Arthur Harrow from unleashing goddess Ammit.",
+          setup: "Expands the supernatural and pantheon-level gods operating within the MCU."
+        },
+        {
+          id: 48,
+          essentialOrder: 13,
+          title: "Black Panther: Wakanda Forever",
+          year: "2022",
+          saga: "Multiverse Saga",
+          format: "Movie",
+          durationLabel: "2h 41m",
+          minutes: 161,
+          plot: "Following King T'Challa's death, world powers try to steal Vibranium, sparking a conflict with Namor, the mutant ruler of the hidden underwater kingdom of Talokan. Shuri synthesizes a new Heart-Shaped Herb to become the new Black Panther, defeats Namor into an uneasy truce, and M'Baku steps up as King of Wakanda.",
+          setup: "Establishes Shuri as Black Panther, M'Baku as king, introduces Riri Williams, and makes Talokan a powerful, reluctant ally."
+        },
+        {
+          id: 49,
+          essentialOrder: null,
+          title: "She-Hulk: Attorney at Law",
+          year: "2022",
+          saga: "Multiverse Saga",
+          format: "TV Series",
+          durationLabel: "4h 50m (9 eps)",
+          minutes: 290,
+          plot: "Lawyer Jennifer Walters gains Hulk powers after a car crash mixes her blood with cousin Bruce Banner's. Representing superhumans in Los Angeles, she crosses paths with Daredevil, breaks the fourth wall to rewrite her own finale, and meets Bruce's Sakaaran son, Skaar.",
+          setup: "Reintroduces Matt Murdock in his yellow-and-red suit and reveals Bruce Banner has a son."
+        },
+        {
+          id: 50,
+          essentialOrder: null,
+          title: "Ms. Marvel",
+          year: "2022",
+          saga: "Multiverse Saga",
+          format: "TV Series",
+          durationLabel: "4h 30m (6 eps)",
+          minutes: 270,
+          plot: "Jersey City teenager and Avengers superfan Kamala Khan puts on a family heirloom bangle that unlocks latent hard-light cosmic powers, protecting her community from the extra-dimensional Clandestines and discovering she possesses a genetic mutation.",
+          setup: "Introduces Kamala Khan (the first confirmed mutant in Earth-616) and sets up her entanglement with Carol Danvers in The Marvels."
+        },
+        {
+          id: 51,
+          essentialOrder: null,
+          title: "Thor: Love and Thunder",
+          year: "2022",
+          saga: "Multiverse Saga",
+          format: "Movie",
+          durationLabel: "1h 58m",
+          minutes: 118,
+          plot: "Thor reunites with ex-girlfriend Jane Foster—now wielding a reforged Mjolnir as the Mighty Thor while battling terminal cancer—to stop Gorr the God Butcher from reaching Eternity to wish all gods dead. Jane sacrifices her life to destroy Gorr's Necrosword, and Thor adopts Gorr's resurrected daughter, Love.",
+          setup: "Leaves Thor traveling the cosmos with his powerful adopted daughter Love ahead of his return in Doomsday."
+        },
+        {
+          id: 52,
+          essentialOrder: null,
+          title: "Ant-Man and the Wasp: Quantumania",
+          year: "2023",
+          saga: "Multiverse Saga",
+          format: "Movie",
+          durationLabel: "2h 4m",
+          minutes: 124,
+          plot: "Scott Lang, Hope van Dyne, Cassie Lang, Hank Pym, and Janet van Dyne are pulled into the subatomic Quantum Realm, where they lead an uprising against exiled multiversal conqueror Kang the Conqueror and destroy his multiversal engine core.",
+          setup: "Establishes Scott Lang as a veteran Avengers hero aware of multiversal threats."
+        },
+        {
+          id: 53,
+          essentialOrder: null,
+          title: "Guardians of the Galaxy Vol. 3",
+          year: "2023",
+          saga: "Multiverse Saga",
+          format: "Movie",
+          durationLabel: "2h 30m",
+          minutes: 150,
+          plot: "When Rocket is critically injured by Adam Warlock, the Guardians infiltrate the High Evolutionary's organization to retrieve Rocket's override code, liberating countless captive test subjects before Peter Quill returns to Earth and hands leadership of a new Guardians team to Rocket.",
+          setup: "Brings Peter Quill (Star-Lord) back to Earth, making him available for Earth-based Avengers crises."
+        },
+        {
+          id: 54,
+          essentialOrder: null,
+          title: "Secret Invasion",
+          year: "2023",
+          saga: "Multiverse Saga",
+          format: "TV Series",
+          durationLabel: "4h 30m (6 eps)",
+          minutes: 270,
+          plot: "Nick Fury returns to Earth to stop radicalized Skrull rebel Gravik from sparking nuclear war between the US and Russia, uncovering high-level impersonations—including James Rhodes—before super-powered Skrull G'iah defeats Gravik and the US President declares war on all off-worlders.",
+          setup: "Frees the real Rhodey from Skrull captivity and fuels anti-alien paranoia across Earth."
+        },
+        {
+          id: 55,
+          essentialOrder: null,
+          title: "The Marvels",
+          year: "2023",
+          saga: "Multiverse Saga",
+          format: "Movie",
+          durationLabel: "1h 45m",
+          minutes: 105,
+          plot: "A quantum anomaly entangles the light-based powers of Carol Danvers, Monica Rambeau, and Kamala Khan whenever they use them, forcing the trio to team up against Kree leader Dar-Benn. When Dar-Benn tears open a hole in space-time, Monica seals it from the other side—trapping herself in an alternate universe with Beast and Maria Rambeau's Binary.",
+          setup: "Directly strands Monica Rambeau in the Fox X-Men reality (Earth-10005), creating a physical bridge between the Avengers and X-Men."
+        },
+        {
+          id: 56,
+          essentialOrder: null,
+          title: "Echo",
+          year: "2024",
+          saga: "Multiverse Saga",
+          format: "TV Series",
+          durationLabel: "3h 30m (5 eps)",
+          minutes: 210,
+          plot: "Returning to her Choctaw hometown in Oklahoma, Maya Lopez unlocks ancestral spiritual powers to defeat Wilson Fisk's criminal forces and heal his trauma, prompting Fisk to consider running for Mayor of New York City.",
+          setup: "Launches Wilson Fisk's political campaign that drives Daredevil: Born Again."
+        },
+        {
+          id: 57,
+          essentialOrder: 14,
+          title: "Deadpool & Wolverine",
+          year: "2024",
+          saga: "Multiverse Saga",
+          format: "Movie",
+          durationLabel: "2h 8m",
+          minutes: 128,
+          plot: "Learning his X-Men timeline (Earth-10005) is dying following Logan's death, Deadpool recruits an alternate-universe, disillusioned Wolverine from the void at the end of time. Together, they stop rogue TVA agent Paradox from prematurely erasing their world and save Earth-10005.",
+          setup: "Bridges the TVA directly with the Fox X-Men universe and keeps Earth-10005 alive so its mutants can enter Doomsday."
+        },
+        {
+          id: 58,
+          essentialOrder: null,
+          title: "Agatha All Along",
+          year: "2024",
+          saga: "Multiverse Saga",
+          format: "TV Series",
+          durationLabel: "6h 0m (9 eps)",
+          minutes: 360,
+          plot: "Stripped of her powers by Wanda, Agatha Harkness forms a desperate coven with teenager Billy Maximoff (Wiccan) to walk the Witches' Road, confronting Death (Rio Vidal) and unlocking Billy's reality-warping magic so he can search for his reincarnated twin brother, Tommy.",
+          setup: "Fully awakens Billy Maximoff as Wiccan and launches his search for Tommy—directly paying off in VisionQuest."
+        },
+        {
+          id: 59,
+          essentialOrder: null,
+          title: "Daredevil: Born Again — Seasons 1 & 2",
+          year: "2025–2026",
+          saga: "Multiverse Saga",
+          format: "TV Series",
+          durationLabel: "13h 0m (17 eps)",
+          minutes: 780,
+          plot: "Now Mayor of New York, Wilson Fisk outlaws vigilantes and deploys his brutal Anti-Vigilante Task Force (AVTF) under martial law. Matt Murdock reclaims the Daredevil mantle, assembling allies including Jessica Jones, Luke Cage, and a reluctant Bullseye to dismantle Fisk's regime—culminating in Matt publicly revealing his identity as Daredevil in court to expose Fisk.",
+          setup: "Reunites the New York street-level Defenders and establishes Matt Murdock as a publicly known hero fighting authoritarian overreach."
+        },
+        {
+          id: 60,
+          essentialOrder: 15,
+          title: "Captain America: Brave New World",
+          year: "2025",
+          saga: "Multiverse Saga",
+          format: "Movie",
+          durationLabel: "1h 58m",
+          minutes: 118,
+          plot: "President Thaddeus Ross turns into the Red Hulk due to a plot by Samuel Sterns (The Leader), forcing Sam Wilson to stop him without super-soldier serum. Afterward, Sam begins assembling an official new Avengers team, while an imprisoned Sterns warns Sam that external multiversal threats are coming.",
+          setup: "Launches Sam Wilson's Avengers roster and introduces Adamantium into the MCU's geopolitical arms race."
+        },
+        {
+          id: 61,
+          essentialOrder: 16,
+          title: "Thunderbolts*",
+          year: "2025",
+          saga: "Multiverse Saga",
+          format: "Movie",
+          durationLabel: "2h 6m",
+          minutes: 126,
+          plot: "CIA Director Valentina Allegra de Fontaine tries to eliminate her covert black-ops agents—Yelena Belova, U.S. Agent, Ghost, and Taskmaster—alongside a superpowered test subject named Bob (the unstable Sentry/Void). Bucky Barnes and Red Guardian help them survive and pull Bob back from his dark \"Void\" persona, prompting Valentina to publicly rebrand the survivors as the \"New Avengers\".",
+          setup: "Creates a fractured Earth with two rival teams—Sam Wilson's Avengers and Valentina's New Avengers—just as an external crisis hits."
+        },
+        {
+          id: 62,
+          essentialOrder: 17,
+          title: "The Fantastic Four: First Steps",
+          year: "2025",
+          saga: "Multiverse Saga",
+          format: "Movie",
+          durationLabel: "2h 10m",
+          minutes: 130,
+          plot: "On a retro-futuristic 1960s alternate world (Earth-828), Reed Richards, Sue Storm, Johnny Storm, and Ben Grimm protect their world—and Reed and Sue's cosmically powerful son, Franklin—from the planet-devouring Galactus. In the mid-credits scene, Victor von Doom (Doctor Doom) approaches young Franklin inside the Baxter Building.",
+          setup: "Introduces the Fantastic Four and Doctor Doom on Earth-828, setting up their jump into the main MCU timeline as incursions begin."
+        },
+        {
+          id: 63,
+          essentialOrder: null,
+          title: "Ironheart",
+          year: "2025",
+          saga: "Multiverse Saga",
+          format: "TV Series",
+          durationLabel: "5h 0m (6 eps)",
+          minutes: 300,
+          plot: "Returning to Chicago after Wakanda Forever, genius inventor Riri Williams builds an advanced armored suit while clashing with Parker Robbins (The Hood), a gang leader wielding a dark mystical cloak. Teaming up with young sorcerer Zelma Stanton to blend tech and magic, Riri ultimately makes a Faustian deal with Mephisto to resurrect her late best friend, Natalie.",
+          setup: "Fuses magic and armored technology in the MCU and introduces Mephisto's demonic bargains."
+        },
+        {
+          id: 64,
+          essentialOrder: null,
+          title: "Wonder Man",
+          year: "2026",
+          saga: "Multiverse Saga",
+          format: "TV Series",
+          durationLabel: "5h 20m (8 eps)",
+          minutes: 320,
+          plot: "Struggling Hollywood actor Simon Williams hides his volatile ionic energy powers while auditioning alongside Trevor Slattery for a big-budget Wonder Man remake, dodging the Department of Damage Control's \"Doorman Clause\" banning superpowered individuals from film sets.",
+          setup: "Introduces ionic powerhouse Simon Williams and highlights the DODC's aggressive surveillance of superhumans."
+        },
+        {
+          id: 65,
+          essentialOrder: null,
+          title: "Spider-Man: Brand New Day",
+          year: "2026",
+          saga: "Multiverse Saga",
+          format: "Movie",
+          durationLabel: "2h 20m",
+          minutes: 140,
+          plot: "Four years after No Way Home, an isolated Peter Parker develops organic webbing and teams up with Frank Castle (The Punisher) and Yelena Belova (Black Widow) against ruthless DODC director Bill Metzger and young telepath Jean Grey—whose psychic surge inadvertently triggers Bruce Banner's Savage Hulk persona.",
+          setup: "Connects Spider-Man with Yelena Belova's New Avengers circle, introduces an Earth-616 Jean Grey, and unleashes the Savage Hulk."
+        },
+        {
+          id: 66,
+          essentialOrder: null,
+          title: "VisionQuest",
+          year: "2026",
+          saga: "Multiverse Saga",
+          format: "TV Series",
+          durationLabel: "6h 0m (8 eps)",
+          minutes: 360,
+          plot: "Searching for his humanity, White Vision navigates internal AI personas—including a manifestation of Ultron—while reuniting with his reincarnated sons Tommy and Billy Maximoff to defeat Virgil Horton and Jocasta. In the post-credits scene, a mysterious hooded figure awakens Wanda Maximoff beneath Mount Wundagore.",
+          setup: "Reunites the Vision/Maximoff family and delivers a direct post-credits tease of Wanda's awakening ahead of Avengers: Doomsday."
+        }
+      ];
+
+      var SAGA_DESCRIPTIONS = {
+        "Infinity Saga": "Chapters 1–23 • The original MCU timeline from WWII through Thanos's defeat and the Time Heist.",
+        "Legacy Multiverse": "Chapters 24–37 • Fox X-Men (Earth-10005) & Sony Spider-Man realities that cross over into the MCU.",
+        "Multiverse Saga": "Chapters 38–66 • Fractured timelines, incursions, rival Avengers teams, and Doctor Doom's arrival."
+      };
+
+      /* =======================================================================
+         APPLICATION STATE
+         ======================================================================= */
+      var watchedIds = readSavedIds();
+      var expandedIds = [];
+      var activeScope = "complete"; // "complete" | "essential"
+      var statusFilter = "all";     // "all" | "remaining" | "completed"
+      var formatFilter = "all";     // "all" | "Movie" | "TV Series"
+      var sagaFilter = "all";       // "all" | "Infinity Saga" | "Legacy Multiverse" | "Multiverse Saga"
+      var sortOrder = "story";      // "story" | "essential"
+      var searchQuery = "";
+      var toastTimer = null;
+
+      function formatMinutes(totalMins) {
+        if (!totalMins || totalMins <= 0) return "0h 0m";
+        var hours = Math.floor(totalMins / 60);
+        var mins = totalMins % 60;
+        return hours + "h " + mins + "m";
+      }
+
+      function showToast(msg) {
+        var toast = document.getElementById("toast");
+        var toastMsg = document.getElementById("toast-message");
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.className = "toast-box";
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+        }
+        toastTimer = setTimeout(function () {
+          toast.className = "toast-box hidden";
+        }, 2500);
+      }
+
+      function updateCountdown() {
+        var pill = document.getElementById("countdown-pill");
+        if (!pill) return;
+        try {
+          var target = new Date("2026-12-18T00:00:00");
+          var now = new Date();
+          var diff = target.getTime() - now.getTime();
+          var dayMs = 1000 * 60 * 60 * 24;
+          if (diff > 0) {
+            var days = Math.ceil(diff / dayMs);
+            pill.textContent = days === 1 ? "1 day away" : days + " days away";
+          } else if (diff > -dayMs * 30) {
+            pill.textContent = "Now in Theaters";
+          } else {
+            pill.textContent = "Released Dec 18, 2026";
+          }
+        } catch (err) {
+          pill.textContent = "Dec 18, 2026";
+        }
+      }
+
+      function updateDashboard() {
+        var essTotal = 0;
+        var essWatched = 0;
+        var essRemMins = 0;
+
+        var allTotal = WATCHLIST_DATA.length;
+        var allWatched = 0;
+        var allRemMins = 0;
+
+        for (var i = 0; i < WATCHLIST_DATA.length; i++) {
+          var item = WATCHLIST_DATA[i];
+          var isDone = hasId(watchedIds, item.id);
+          if (isDone) {
+            allWatched++;
+          } else {
+            allRemMins += item.minutes;
+          }
+          if (item.essentialOrder !== null) {
+            essTotal++;
+            if (isDone) {
+              essWatched++;
+            } else {
+              essRemMins += item.minutes;
+            }
+          }
+        }
+
+        var essPct = essTotal > 0 ? Math.round((essWatched / essTotal) * 100) : 0;
+        var allPct = allTotal > 0 ? Math.round((allWatched / allTotal) * 100) : 0;
+
+        var essText = document.getElementById("essential-progress-text");
+        var essBar = document.getElementById("essential-progress-bar");
+        if (essText) essText.textContent = essWatched + " / " + essTotal + " (" + essPct + "%) • " + formatMinutes(essRemMins) + " left";
+        if (essBar) essBar.style.width = essPct + "%";
+
+        var allText = document.getElementById("complete-progress-text");
+        var allBar = document.getElementById("complete-progress-bar");
+        if (allText) allText.textContent = allWatched + " / " + allTotal + " (" + allPct + "%) • " + formatMinutes(allRemMins) + " left";
+        if (allBar) allBar.style.width = allPct + "%";
+
+        var mobEssPct = document.getElementById("mobile-ess-pct");
+        var mobEssBar = document.getElementById("mobile-ess-bar");
+        if (mobEssPct) mobEssPct.textContent = "E17 " + essPct + "%";
+        if (mobEssBar) mobEssBar.style.width = essPct + "%";
+
+        var mobAllPct = document.getElementById("mobile-all-pct");
+        var mobAllBar = document.getElementById("mobile-all-bar");
+        if (mobAllPct) mobAllPct.textContent = "All " + allPct + "%";
+        if (mobAllBar) mobAllBar.style.width = allPct + "%";
+
+        var statusEl = document.getElementById("storage-status");
+        if (statusEl) statusEl.textContent = storageModeLabel;
+
+        var banner = document.getElementById("completion-banner");
+        if (banner) {
+          if (allWatched === allTotal) {
+            banner.className = "notice-banner";
+          } else {
+            banner.className = "notice-banner hidden";
+          }
+        }
+      }
+
+      function getFilteredAndSortedItems() {
+        var q = searchQuery.replace(/^\s+|\s+$/g, "").toLowerCase();
+        var list = [];
+
+        for (var i = 0; i < WATCHLIST_DATA.length; i++) {
+          var item = WATCHLIST_DATA[i];
+          if (activeScope === "essential" && item.essentialOrder === null) {
+            continue;
+          }
+          var done = hasId(watchedIds, item.id);
+          if (statusFilter === "remaining" && done) continue;
+          if (statusFilter === "completed" && !done) continue;
+          if (formatFilter !== "all" && item.format !== formatFilter) continue;
+          if (sagaFilter !== "all" && item.saga !== sagaFilter) continue;
+
+          if (q.length > 0) {
+            var hay = (item.title + " " + item.year + " " + item.saga + " " + item.plot + " " + item.setup).toLowerCase();
+            if (hay.indexOf(q) === -1) continue;
+          }
+          list.push(item);
+        }
+
+        if (sortOrder === "essential") {
+          list.sort(function (a, b) {
+            var aEss = a.essentialOrder !== null;
+            var bEss = b.essentialOrder !== null;
+            if (aEss && bEss) return a.essentialOrder - b.essentialOrder;
+            if (aEss) return -1;
+            if (bEss) return 1;
+            return a.id - b.id;
+          });
+        } else {
+          list.sort(function (a, b) {
+            return a.id - b.id;
+          });
+        }
+
+        return list;
+      }
+
+      function syncExpandAllButton(visibleItems) {
+        var btnText = document.getElementById("toggle-all-recaps-text");
+        if (!btnText) return;
+        if (!visibleItems || visibleItems.length === 0) {
+          btnText.textContent = "Expand All Recaps";
+          return;
+        }
+        var allOpen = true;
+        for (var i = 0; i < visibleItems.length; i++) {
+          if (!hasId(expandedIds, visibleItems[i].id)) {
+            allOpen = false;
+            break;
+          }
+        }
+        btnText.textContent = allOpen ? "Collapse All Recaps" : "Expand All Recaps";
+      }
+
+      function renderCard(item, isUpNext) {
+        var isWatched = hasId(watchedIds, item.id);
+        var isEssential = item.essentialOrder !== null;
+        var isExpanded = hasId(expandedIds, item.id);
+        var isTV = item.format === "TV Series";
+
+        var cardClasses = ["watch-card"];
+        if (isWatched) cardClasses.push("is-watched");
+        if (!isWatched && isUpNext) cardClasses.push("is-up-next");
+        if (isEssential) cardClasses.push("is-essential");
+
+        var boxClasses = ["checkbox-box"];
+        if (isWatched) boxClasses.push("checked");
+        else if (isUpNext) boxClasses.push("up-next-box");
+        else if (isEssential) boxClasses.push("ess-box");
+
+        var seqText = (sortOrder === "essential" && isEssential)
+          ? "#" + item.essentialOrder + " (Story #" + item.id + ")"
+          : "#" + item.id;
+
+        var formatClass = isTV ? "tag-pill tag-format-tv" : "tag-pill tag-format-movie";
+
+        var html = "";
+        html += '<article class="' + cardClasses.join(" ") + '" data-id="' + item.id + '">';
+        html += '  <div class="card-main-row">';
+        html += '    <button type="button" class="checkbox-hit-btn" role="checkbox" aria-checked="' + (isWatched ? "true" : "false") + '" aria-label="Toggle watched: ' + escapeHtml(item.title) + '">';
+        html += '      <span class="' + boxClasses.join(" ") + '">' + (isWatched ? "✓" : "") + "</span>";
+        html += "    </button>";
+        html += '    <div class="card-body">';
+        html += '      <div class="card-heading-line">';
+        html += '        <span class="seq-badge' + (!isWatched && isUpNext ? " up-next-seq" : "") + '">' + escapeHtml(seqText) + "</span>";
+        html += '        <h2 class="card-title' + (isWatched ? " watched-text" : "") + '">' + escapeHtml(item.title) + ' <span class="card-year">(' + escapeHtml(item.year) + ")</span></h2>";
+        if (isEssential) {
+          html += '        <span class="ess-badge">★ Essential 17 • #' + item.essentialOrder + "</span>";
+        }
+        if (!isWatched && isUpNext) {
+          html += '        <span class="up-next-badge">Up Next</span>';
+        }
+        html += "      </div>";
+
+        html += '      <div class="card-meta-row">';
+        html += '        <div class="meta-tags">';
+        html += '          <span class="' + formatClass + '">' + escapeHtml(item.format) + "</span>";
+        html += '          <span class="tag-pill">⏱ ' + escapeHtml(item.durationLabel) + "</span>";
+        html += '          <span class="tag-pill">' + escapeHtml(item.saga) + "</span>";
+        html += "        </div>";
+        html += '        <button type="button" class="recap-btn' + (isExpanded ? " is-open" : "") + '" data-recap-id="' + item.id + '" aria-expanded="' + (isExpanded ? "true" : "false") + '">';
+        html += '          <span>📖 Plot Recap &amp; Setup</span>';
+        html += '          <span>' + (isExpanded ? "▲" : "▼") + "</span>";
+        html += "        </button>";
+        html += "      </div>";
+        html += "    </div>";
+        html += "  </div>";
+
+        if (isExpanded) {
+          html += '  <div class="recap-drawer">';
+          html += '    <div class="recap-box">';
+          html += '      <div class="recap-label-plot">Plot Summary</div>';
+          html += '      <p class="recap-text">' + escapeHtml(item.plot) + "</p>";
+          html += '      <div class="recap-divider"></div>';
+          html += '      <div class="recap-label-setup">Doomsday / MCU Setup</div>';
+          html += '      <p class="setup-text">' + escapeHtml(item.setup) + "</p>";
+          html += "    </div>";
+          html += "  </div>";
+        }
+
+        html += "</article>";
+        return html;
+      }
+
+      function renderWatchlist() {
+        var container = document.getElementById("watchlist-container");
+        var emptyState = document.getElementById("empty-state");
+        var countLabel = document.getElementById("showing-count-text");
+        if (!container || !emptyState) return;
+
+        var items = getFilteredAndSortedItems();
+        var scopeTotal = activeScope === "essential" ? 17 : WATCHLIST_DATA.length;
+
+        if (countLabel) {
+          countLabel.innerHTML = "Showing <strong>" + items.length + "</strong> of <strong>" + scopeTotal + "</strong> titles" +
+            (activeScope === "essential" ? " (Essential 17 Mode)" : "");
+        }
+
+        if (items.length === 0) {
+          container.innerHTML = "";
+          emptyState.className = "empty-state";
+          syncExpandAllButton([]);
+          return;
+        }
+
+        emptyState.className = "empty-state hidden";
+
+        var upNextId = null;
+        for (var i = 0; i < items.length; i++) {
+          if (!hasId(watchedIds, items[i].id)) {
+            upNextId = items[i].id;
+            break;
+          }
+        }
+
+        var chunks = [];
+        var currentSaga = null;
+        var isFirstSaga = true;
+
+        for (var j = 0; j < items.length; j++) {
+          var current = items[j];
+          if (sortOrder === "story" && current.saga !== currentSaga) {
+            currentSaga = current.saga;
+            var sagaTotal = 0;
+            var sagaDone = 0;
+            for (var k = 0; k < WATCHLIST_DATA.length; k++) {
+              var sItem = WATCHLIST_DATA[k];
+              if (sItem.saga === currentSaga && (activeScope !== "essential" || sItem.essentialOrder !== null)) {
+                sagaTotal++;
+                if (hasId(watchedIds, sItem.id)) sagaDone++;
+              }
+            }
+            chunks.push(
+              '<div class="saga-header' + (isFirstSaga ? " first-saga" : "") + '">' +
+              '  <div>' +
+              '    <h3 class="saga-title"><span class="saga-bar"></span>' + escapeHtml(currentSaga) + "</h3>" +
+              '    <p class="saga-desc">' + escapeHtml(SAGA_DESCRIPTIONS[currentSaga] || "") + "</p>" +
+              "  </div>" +
+              '  <span class="saga-count-pill">' + sagaDone + " / " + sagaTotal + " Watched</span>" +
+              "</div>"
+            );
+            isFirstSaga = false;
+          }
+          chunks.push(renderCard(current, current.id === upNextId));
+        }
+
+        container.innerHTML = chunks.join("");
+        syncExpandAllButton(items);
+      }
+
+      function copySummarySafe() {
+        var essTotal = 0;
+        var essWatched = 0;
+        var essRemMins = 0;
+        var allTotal = WATCHLIST_DATA.length;
+        var allWatched = 0;
+        var allRemMins = 0;
+
+        for (var i = 0; i < WATCHLIST_DATA.length; i++) {
+          var item = WATCHLIST_DATA[i];
+          var done = hasId(watchedIds, item.id);
+          if (done) allWatched++;
+          else allRemMins += item.minutes;
+          if (item.essentialOrder !== null) {
+            essTotal++;
+            if (done) essWatched++;
+            else essRemMins += item.minutes;
+          }
+        }
+
+        var essPct = essTotal > 0 ? Math.round((essWatched / essTotal) * 100) : 0;
+        var allPct = allTotal > 0 ? Math.round((allWatched / allTotal) * 100) : 0;
+
+        var lines = [
+          "AVENGERS: DOOMSDAY WATCHLIST PROGRESS",
+          "Essential 17: " + essWatched + "/" + essTotal + " (" + essPct + "%) • " + formatMinutes(essRemMins) + " left",
+          "Complete Watchlist: " + allWatched + "/" + allTotal + " (" + allPct + "%) • " + formatMinutes(allRemMins) + " left",
+          "----------------------------------------"
+        ];
+
+        var visible = getFilteredAndSortedItems();
+        for (var j = 0; j < visible.length; j++) {
+          var v = visible[j];
+          var mark = hasId(watchedIds, v.id) ? "[X]" : "[ ]";
+          var tag = v.essentialOrder !== null ? " [ESSENTIAL #" + v.essentialOrder + "]" : "";
+          lines.push(mark + " #" + v.id + " " + v.title + " (" + v.year + ")" + tag + " - " + v.durationLabel);
+        }
+
+        var text = lines.join("\n");
+        var copied = false;
+
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "0";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          if (document.execCommand) {
+            copied = document.execCommand("copy");
+          }
+          document.body.removeChild(ta);
+        } catch (err) {
+          copied = false;
+        }
+
+        if (copied) {
+          showToast("Summary copied to clipboard!");
+        } else {
+          showToast("Copy unavailable in this view.");
+        }
+      }
+
+      /* =====================================================================
+         EVENT WIRING
+         ===================================================================== */
+      function initApp() {
+        updateCountdown();
+        updateDashboard();
+        renderWatchlist();
+
+        // Mobile drawer toggle
+        var mobileToggleBtn = document.getElementById("mobile-filters-toggle-btn");
+        var mobileToggleText = document.getElementById("mobile-filters-toggle-text");
+        var drawer = document.getElementById("controls-drawer");
+
+        if (mobileToggleBtn && drawer) {
+          mobileToggleBtn.addEventListener("click", function () {
+            var isHidden = drawer.className.indexOf("hidden") !== -1;
+            if (isHidden) {
+              drawer.className = "controls-header";
+              mobileToggleBtn.setAttribute("aria-expanded", "true");
+              if (mobileToggleText) mobileToggleText.textContent = "Close";
+            } else {
+              drawer.className = "controls-header hidden";
+              mobileToggleBtn.setAttribute("aria-expanded", "false");
+              if (mobileToggleText) mobileToggleText.textContent = "Filters";
+            }
+          });
+        }
+
+        // Back to top button
+        var backBtn = document.getElementById("back-to-top-btn");
+        if (backBtn) {
+          window.addEventListener("scroll", function () {
+            var y = window.scrollY || window.pageYOffset || 0;
+            if (y > 320) {
+              backBtn.className = "back-to-top";
+            } else {
+              backBtn.className = "back-to-top hidden";
+            }
+          });
+
+          backBtn.addEventListener("click", function () {
+            try {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            } catch (err) {
+              window.scrollTo(0, 0);
+            }
+          });
+        }
+
+        // Card event delegation (checkbox & recap drawer separated)
+        var listContainer = document.getElementById("watchlist-container");
+        if (listContainer) {
+          listContainer.addEventListener("click", function (e) {
+            var target = e.target;
+            var recapBtn = null;
+            var checkBtn = null;
+            var cardEl = null;
+
+            var node = target;
+            while (node && node !== listContainer) {
+              if (!recapBtn && node.getAttribute && node.getAttribute("data-recap-id")) {
+                recapBtn = node;
+              }
+              if (!checkBtn && node.className && String(node.className).indexOf("checkbox-hit-btn") !== -1) {
+                checkBtn = node;
+              }
+              if (!cardEl && node.getAttribute && node.getAttribute("data-id")) {
+                cardEl = node;
+              }
+              node = node.parentNode;
+            }
+
+            if (recapBtn) {
+              var rid = Number(recapBtn.getAttribute("data-recap-id"));
+              if (!isNaN(rid)) {
+                expandedIds = toggleIdInArray(expandedIds, rid);
+                renderWatchlist();
+              }
+              return;
+            }
+
+            if (checkBtn && cardEl) {
+              var cid = Number(cardEl.getAttribute("data-id"));
+              if (!isNaN(cid)) {
+                watchedIds = toggleIdInArray(watchedIds, cid);
+                writeSavedIds(watchedIds);
+                updateDashboard();
+                renderWatchlist();
+              }
+            }
+          });
+        }
+
+        // Scope buttons
+        var scopeCompleteBtn = document.getElementById("scope-complete-btn");
+        var scopeEssentialBtn = document.getElementById("scope-essential-btn");
+        var orderSelect = document.getElementById("order-select");
+
+        function applyScope(scope) {
+          activeScope = scope;
+          if (scope === "complete") {
+            if (scopeCompleteBtn) scopeCompleteBtn.className = "scope-btn active-complete";
+            if (scopeEssentialBtn) scopeEssentialBtn.className = "scope-btn";
+            sortOrder = "story";
+            if (orderSelect) orderSelect.value = "story";
+          } else {
+            if (scopeEssentialBtn) scopeEssentialBtn.className = "scope-btn active-essential";
+            if (scopeCompleteBtn) scopeCompleteBtn.className = "scope-btn";
+            sortOrder = "essential";
+            if (orderSelect) orderSelect.value = "essential";
+          }
+          renderWatchlist();
+        }
+
+        if (scopeCompleteBtn) {
+          scopeCompleteBtn.addEventListener("click", function () {
+            applyScope("complete");
+          });
+        }
+        if (scopeEssentialBtn) {
+          scopeEssentialBtn.addEventListener("click", function () {
+            applyScope("essential");
+          });
+        }
+
+        // Status filter buttons
+        var statusBtns = document.querySelectorAll(".status-btn");
+        for (var i = 0; i < statusBtns.length; i++) {
+          statusBtns[i].addEventListener("click", function () {
+            statusFilter = this.getAttribute("data-status") || "all";
+            for (var k = 0; k < statusBtns.length; k++) {
+              var active = statusBtns[k].getAttribute("data-status") === statusFilter;
+              statusBtns[k].className = "filter-pill status-btn" + (active ? " is-active" : "");
+            }
+            renderWatchlist();
+          });
+        }
+
+        // Format filter buttons
+        var formatBtns = document.querySelectorAll(".format-btn");
+        for (var j = 0; j < formatBtns.length; j++) {
+          formatBtns[j].addEventListener("click", function () {
+            formatFilter = this.getAttribute("data-format") || "all";
+            for (var m = 0; m < formatBtns.length; m++) {
+              var fActive = formatBtns[m].getAttribute("data-format") === formatFilter;
+              formatBtns[m].className = "filter-pill format-btn" + (fActive ? " is-active" : "");
+            }
+            renderWatchlist();
+          });
+        }
+
+        // Saga & Order dropdowns
+        var sagaSelect = document.getElementById("saga-select");
+        if (sagaSelect) {
+          sagaSelect.addEventListener("change", function () {
+            sagaFilter = this.value || "all";
+            renderWatchlist();
+          });
+        }
+
+        if (orderSelect) {
+          orderSelect.addEventListener("change", function () {
+            sortOrder = this.value || "story";
+            renderWatchlist();
+          });
+        }
+
+        // Search input & clear button
+        var searchInput = document.getElementById("search-input");
+        var clearSearchBtn = document.getElementById("clear-search-btn");
+
+        if (searchInput) {
+          searchInput.addEventListener("input", function () {
+            searchQuery = this.value || "";
+            if (clearSearchBtn) {
+              clearSearchBtn.className = searchQuery.length > 0 ? "clear-search-btn" : "clear-search-btn hidden";
+            }
+            renderWatchlist();
+          });
+        }
+
+        if (clearSearchBtn && searchInput) {
+          clearSearchBtn.addEventListener("click", function () {
+            searchQuery = "";
+            searchInput.value = "";
+            clearSearchBtn.className = "clear-search-btn hidden";
+            renderWatchlist();
+          });
+        }
+
+        // Reset empty filters
+        var resetFiltersBtn = document.getElementById("reset-filters-btn");
+        if (resetFiltersBtn) {
+          resetFiltersBtn.addEventListener("click", function () {
+            statusFilter = "all";
+            formatFilter = "all";
+            sagaFilter = "all";
+            searchQuery = "";
+            if (searchInput) searchInput.value = "";
+            if (clearSearchBtn) clearSearchBtn.className = "clear-search-btn hidden";
+            if (sagaSelect) sagaSelect.value = "all";
+
+            for (var a = 0; a < statusBtns.length; a++) {
+              statusBtns[a].className = "filter-pill status-btn" + (statusBtns[a].getAttribute("data-status") === "all" ? " is-active" : "");
+            }
+            for (var b = 0; b < formatBtns.length; b++) {
+              formatBtns[b].className = "filter-pill format-btn" + (formatBtns[b].getAttribute("data-format") === "all" ? " is-active" : "");
+            }
+            renderWatchlist();
+          });
+        }
+
+        // Expand / Collapse all visible recaps
+        var toggleAllRecapsBtn = document.getElementById("toggle-all-recaps-btn");
+        if (toggleAllRecapsBtn) {
+          toggleAllRecapsBtn.addEventListener("click", function () {
+            var visible = getFilteredAndSortedItems();
+            if (visible.length === 0) return;
+
+            var allExpanded = true;
+            for (var x = 0; x < visible.length; x++) {
+              if (!hasId(expandedIds, visible[x].id)) {
+                allExpanded = false;
+                break;
+              }
+            }
+
+            if (allExpanded) {
+              var nextExp = [];
+              for (var y = 0; y < expandedIds.length; y++) {
+                var keep = true;
+                for (var z = 0; z < visible.length; z++) {
+                  if (expandedIds[y] === visible[z].id) {
+                    keep = false;
+                    break;
+                  }
+                }
+                if (keep) nextExp.push(expandedIds[y]);
+              }
+              expandedIds = nextExp;
+            } else {
+              for (var w = 0; w < visible.length; w++) {
+                if (!hasId(expandedIds, visible[w].id)) {
+                  expandedIds.push(visible[w].id);
+                }
+              }
+            }
+            renderWatchlist();
+          });
+        }
+
+        // Mark visible watched
+        var markVisibleBtn = document.getElementById("mark-visible-btn");
+        if (markVisibleBtn) {
+          markVisibleBtn.addEventListener("click", function () {
+            var visible = getFilteredAndSortedItems();
+            if (visible.length === 0) return;
+            for (var i = 0; i < visible.length; i++) {
+              if (!hasId(watchedIds, visible[i].id)) {
+                watchedIds.push(visible[i].id);
+              }
+            }
+            writeSavedIds(watchedIds);
+            updateDashboard();
+            renderWatchlist();
+            showToast("Marked " + visible.length + " visible title(s) as watched.");
+          });
+        }
+
+        // Copy summary
+        var copyBtn = document.getElementById("copy-btn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", copySummarySafe);
+        }
+
+        // Reset modal flow
+        var resetBtn = document.getElementById("reset-btn");
+        var resetModal = document.getElementById("reset-modal");
+        var cancelResetBtn = document.getElementById("cancel-reset-btn");
+        var confirmResetBtn = document.getElementById("confirm-reset-btn");
+
+        if (resetBtn && resetModal) {
+          resetBtn.addEventListener("click", function () {
+            if (watchedIds.length === 0) {
+              showToast("Progress is already at 0%.");
+              return;
+            }
+            resetModal.className = "modal-backdrop";
+          });
+        }
+
+        if (cancelResetBtn && resetModal) {
+          cancelResetBtn.addEventListener("click", function () {
+            resetModal.className = "modal-backdrop hidden";
+          });
+        }
+
+        if (confirmResetBtn && resetModal) {
+          confirmResetBtn.addEventListener("click", function () {
+            watchedIds = [];
+            writeSavedIds(watchedIds);
+            updateDashboard();
+            renderWatchlist();
+            resetModal.className = "modal-backdrop hidden";
+            showToast("Watchlist progress reset.");
+          });
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
